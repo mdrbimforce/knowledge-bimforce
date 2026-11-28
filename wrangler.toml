@@ -1,6 +1,7 @@
 # Cloudflare Pages: bindings als code (quest-139, 2026-09-28).
 # Build-instellingen (astro build, output dist) blijven in het dashboard staan;
-# dit bestand levert alleen de R2-binding voor functions/files/[[path]].js.
+# dit bestand levert de R2-binding voor functions/files/[[path]].js en de D1-binding
+# voor de downloadteller en de nieuwsbriefaanmelding.
 name = "knowledge-bimforce"
 compatibility_date = "2025-09-01"
 pages_build_output_dir = "dist"
@@ -10,14 +11,13 @@ binding = "FILES"
 bucket_name = "knowledge-files"
 
 # D1 voor de downloadteller (/skills/dl/<slug>) en de nieuwsbriefaanmelding (/api/nieuwsbrief).
-# Schema: migrations/0001_skills.sql. Bewust uitgecommentarieerd tot de database bestaat:
-# met dit bestand als bron van waarheid valideert Pages de bindings bij elke uitrol, en een
-# verzonnen of lege database_id zou die uitrol kunnen breken. Zonder binding werkt de site
-# gewoon: downloads worden doorgestuurd zonder te tellen, aanmelden meldt "kan nu even niet".
-# Aanzetten: zie README, "Teller en nieuwsbrief aanzetten".
-#
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "knowledge-bimforce"
-# database_id = "<HIER-DE-ID-UIT-wrangler-d1-create>"   # <-- invullen, niet verzinnen
-# migrations_dir = "migrations"
+# Schema: migrations/0001_skills.sql. De database is op 28-11-2026 aangemaakt met
+# opslag binnen de EU (--jurisdiction eu); dat is na het aanmaken niet meer te wijzigen.
+# Met dit bestand als bron van waarheid valideert Pages de bindings bij elke uitrol.
+# Valt de binding weg, dan werkt de site nog: downloads worden doorgestuurd zonder te
+# tellen en aanmelden meldt "kan nu even niet". Cijfers lezen: zie README.
+[[d1_databases]]
+binding = "DB"
+database_name = "knowledge-bimforce"
+database_id = "df1da1ce-eb71-4935-8ba9-5918ac76d2ba"
+migrations_dir = "migrations"
