@@ -165,17 +165,18 @@ taak.
 
 ### Teller en nieuwsbrief aanzetten
 
-De D1-binding staat uitgecommentarieerd in `wrangler.toml`. Pages gebruikt dat bestand als bron van
-waarheid voor bindings, en een verzonnen of lege `database_id` kan de uitrol breken. Zonder binding werkt
-de site gewoon: downloads gaan door zonder teller, aanmelden toont "kan nu even niet".
+Sinds 28-11-2026 staat dit aan. De database `knowledge-bimforce` is aangemaakt met
+`npx wrangler d1 create knowledge-bimforce --jurisdiction eu` (opslag binnen de EU; dat is achteraf niet
+te wijzigen), het schema staat erop, en de binding `DB` staat in `wrangler.toml`. Pages gebruikt dat
+bestand als bron van waarheid voor bindings, en een verzonnen of lege `database_id` kan de uitrol breken.
+Valt de binding weg, dan werkt de site nog: downloads gaan door zonder teller, aanmelden toont
+"kan nu even niet".
 
-1. Database aanmaken (eenmalig):
-   `npx wrangler d1 create knowledge-bimforce` en noteer de `database_id` uit de uitvoer.
-2. In `wrangler.toml` het blok `[[d1_databases]]` aanzetten en de echte `database_id` invullen.
-3. Schema op de database zetten:
-   `npx wrangler d1 migrations apply knowledge-bimforce --remote`
-4. Commit en push; de volgende uitrol van Pages heeft de binding `DB`.
-5. Toetsen: `https://knowledge.bimforce.com/skills/dl/neo4j-starter` moet doorsturen naar de zip, en
+Bij een nieuwe migratie in `migrations/`:
+
+1. Schema op de database zetten: `npx wrangler d1 migrations apply knowledge-bimforce --remote`
+2. Commit en push; de volgende uitrol van Pages gebruikt het nieuwe schema.
+3. Toetsen: `https://knowledge.bimforce.com/skills/dl/neo4j-starter` moet doorsturen naar de zip, en
    daarna moet de telling hieronder een rij tonen.
 
 ### Cijfers lezen
