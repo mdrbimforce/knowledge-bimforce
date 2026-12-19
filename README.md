@@ -20,8 +20,10 @@ sub-routes (bv. `/leja`).
 ```
 knowledge-bimforce/
 ├── astro.config.mjs       # Astro + Tailwind + sitemap integratie
-├── tailwind.config.ts     # bimforce/GRiDS palette + Myriad Pro fonts
+├── tailwind.config.ts     # presets: [leja] uit src/brand, plus content en typography
 ├── src/
+│   ├── brand/             # Kopie van het Leja-stijlpakket (leja-brain brand/); niet hier wijzigen,
+│   │                      # bijwerken met node brand/scripts/sync-to-site.mjs <pad naar deze repo>
 │   ├── content/
 │   │   ├── config.ts      # Content collection schemas
 │   │   ├── pages/         # Statische top-level pagina's (about, etc.)
