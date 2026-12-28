@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+// Avatar uit het stijlpakket (src/brand/logo/app); de oude paars-cyaan avatar is vervallen.
+import avatar from '../brand/logo/app/avatar-512.png?url';
 ---
 
 <BaseLayout
@@ -14,7 +16,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
           <div class="flex md:block justify-center">
             <img
-              src="/avatars/leja-avatar-512.png"
+              src={avatar}
               alt="Leja avatar — een graph-met-letter-L"
               class="w-48 md:w-full max-w-[240px] rounded-full shadow-2xl"
               style="box-shadow: 0 20px 50px rgba(0,0,0,0.4);"

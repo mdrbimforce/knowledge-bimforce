@@ -1,5 +1,7 @@
 ---
 import '../styles/globals.css';
+// Favicon uit het stijlpakket (src/brand/logo/app).
+import favicon from '../brand/logo/app/favicon.svg?url';
 
 export interface Props {
   title: string;
@@ -20,10 +22,14 @@ const fullTitle = title === 'knowledge.bimforce.com'
   : `${title} — knowledge.bimforce.com`;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+
+// data-theme="light" op <html>: de site heeft vaste lichte vlakken (bg-white, text-navy).
+// Zonder dit attribuut zetten tokens.css en de prose van de preset op een apparaat in
+// donkere modus lichte tekst op die witte vlakken.
 ---
 
 <!doctype html>
-<html lang="nl">
+<html lang="nl" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -46,7 +52,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body class="bg-white text-navy">
     <header class="bg-white border-b border-grey-light/40">
